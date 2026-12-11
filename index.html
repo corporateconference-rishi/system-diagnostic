@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Verification</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Initial white screen */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 10;
+}
+
+/* Fake security screen */
+#alert {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    color: white;
+    padding: 35px;
+    z-index: 5;
+    font-family: "Courier New", monospace;
+}
+
+.header {
+    color: #ff3030;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+h1 {
+    color: #ff3030;
+    font-size: clamp(28px, 6vw, 52px);
+    margin-top: 55px;
+}
+
+.message {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.progress-container {
+    width: min(500px, 90%);
+    height: 12px;
+    background: #292929;
+    margin-top: 30px;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #d82929;
+    transition: width 0.15s linear;
+}
+
+.status {
+    color: #999;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.blink {
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Final animation */
+#final {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: white;
+    color: black;
+    z-index: 20;
+    text-align: center;
+    padding-top: 12vh;
+    font-family: Arial, sans-serif;
+}
+
+.faces {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+.face {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #ffff00;
+    border: 3px solid black;
+    color: black;
+    font-size: 60px;
+    line-height: 90px;
+    animation: dance 0.35s infinite alternate;
+}
+
+.face:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.face:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes dance {
+    from { transform: rotate(-15deg) translateY(0); }
+    to { transform: rotate(15deg) translateY(-20px); }
+}
+
+.idiot {
+    font-size: clamp(28px, 7vw, 65px);
+    font-weight: bold;
+    animation: flash 0.5s infinite;
+}
+
+@keyframes flash {
+    50% { color: red; }
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    #alert { padding: 20px; }
+    .face {
+        width: 70px;
+        height: 70px;
+        font-size: 44px;
+        line-height: 65px;
+    }
+    .faces { gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading"></div>
+
+<div id="alert">
+    <div class="header">SYSTEM SECURITY NOTIFICATION</div>
+
+    <h1>SECURITY BREACH</h1>
+
+    <div class="message">
+        Unusual activity detected.<br>
+        Running simulated security diagnostics...<br><br>
+        System integrity check initiated.
+    </div>
+
+    <div class="progress-container">
+        <div id="progress"></div>
+    </div>
+
+    <div class="status" id="status">
+        Initializing diagnostic sequence...
+    </div>
+
+    <br><br>
+    <div class="message blink">
+        PLEASE WAIT...
+    </div>
+</div>
+
+<div id="final">
+    <div style="font-size:18px">
+        AAAAAAAAAAAAAAAAAAAAA
+    </div>
+
+    <div class="faces">
+        <div class="face">☺</div>
+        <div class="face">☺</div>
+        <div class="face">☺</div>
+    </div>
+
+    <div class="idiot">
+        YOU ARE AN IDIOT
+    </div>
+
+    <div class="subtitle">
+        HAHAHAHAHAHAHA
+    </div>
+
+    <div style="margin-top:35px;font-size:14px">
+        YOU ARE AN IDIOT.
+    </div>
+</div>
+
+<script>
+const loading = document.getElementById("loading");
+const alertScreen = document.getElementById("alert");
+const finalScreen = document.getElementById("final");
+const progress = document.getElementById("progress");
+const status = document.getElementById("status");
+
+const messages = [
+    "Initializing diagnostic sequence...",
+    "Checking simulated system status...",
+    "Analyzing browser environment...",
+    "Verifying security status...",
+    "Finalizing diagnostic sequence..."
+];
+
+// White screen for 1.5 seconds
+setTimeout(() => {
+    loading.style.display = "none";
+    alertScreen.style.display = "block";
+
+    let value = 0;
+
+    const scan = setInterval(() => {
+        value += Math.floor(Math.random() * 5) + 2;
+
+        if (value >= 100) {
+            value = 100;
+            clearInterval(scan);
+
+            setTimeout(() => {
+                alertScreen.style.display = "none";
+                finalScreen.style.display = "block";
+            }, 700);
+        }
+
+        progress.style.width = value + "%";
+
+        const index = Math.min(
+            Math.floor(value / 21),
+            messages.length - 1
+        );
+
+        status.textContent = messages[index];
+
+    }, 180);
+
+}, 1500);
+</script>
+
+</body>
+</html>
